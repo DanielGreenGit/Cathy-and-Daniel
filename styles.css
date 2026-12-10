@@ -149,27 +149,27 @@ a { color: inherit; }
 .ep3 { transform: translate(4%, 2%) rotate(2.5deg); }
 .ep1 { transform: translate(0, 0) rotate(-.5deg); }
 
-.intro.opening .env-photo { animation-duration: 1.5s; animation-fill-mode: both; }
-.intro.opening .ep1 { animation-name: photo-left;   animation-delay: .95s; }
-.intro.opening .ep3 { animation-name: photo-right;  animation-delay: 1.85s; }
-.intro.opening .ep2 { animation-name: photo-centre; animation-delay: 2.75s; }
+.intro.opening .env-photo { animation-duration: 1.05s; animation-fill-mode: both; }
+.intro.opening .ep1 { animation-name: photo-left;   animation-delay: .85s; }
+.intro.opening .ep3 { animation-name: photo-right;  animation-delay: 1.45s; }
+.intro.opening .ep2 { animation-name: photo-centre; animation-delay: 2.05s; }
 
 @keyframes photo-left {
-  0%   { transform: translate(0, 0) rotate(-.5deg); z-index: 3; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  46%  { transform: translate(0, -122%) rotate(-3deg); z-index: 3; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
-  46.5%{ z-index: 7; }
+  0%   { transform: translate(0, 0) rotate(-.5deg); z-index: 3; animation-timing-function: cubic-bezier(.15, .65, .4, 1); }
+  42%  { transform: translate(0, -122%) rotate(-3deg); z-index: 3; animation-timing-function: cubic-bezier(.25, .7, .25, 1); }
+  42.5%{ z-index: 7; }
   100% { transform: translate(-82%, -9%) rotate(-9deg); z-index: 7; }
 }
 @keyframes photo-right {
-  0%   { transform: translate(4%, 2%) rotate(2.5deg); z-index: 3; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  46%  { transform: translate(2%, -122%) rotate(3deg); z-index: 3; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
-  46.5%{ z-index: 8; }
+  0%   { transform: translate(4%, 2%) rotate(2.5deg); z-index: 3; animation-timing-function: cubic-bezier(.15, .65, .4, 1); }
+  42%  { transform: translate(2%, -122%) rotate(3deg); z-index: 3; animation-timing-function: cubic-bezier(.25, .7, .25, 1); }
+  42.5%{ z-index: 8; }
   100% { transform: translate(82%, -6%) rotate(8deg); z-index: 8; }
 }
 @keyframes photo-centre {
-  0%   { transform: translate(-4%, 3%) rotate(-3deg); z-index: 3; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  46%  { transform: translate(-1%, -126%) rotate(-1deg); z-index: 3; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
-  46.5%{ z-index: 9; }
+  0%   { transform: translate(-4%, 3%) rotate(-3deg); z-index: 3; animation-timing-function: cubic-bezier(.15, .65, .4, 1); }
+  42%  { transform: translate(-1%, -126%) rotate(-1deg); z-index: 3; animation-timing-function: cubic-bezier(.25, .7, .25, 1); }
+  42.5%{ z-index: 9; }
   100% { transform: translate(0, -14%) rotate(2deg); z-index: 9; }
 }
 /* room above for the photos to lift out: the envelope settles lower once opened */
