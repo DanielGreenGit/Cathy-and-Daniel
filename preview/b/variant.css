@@ -1,0 +1,25 @@
+/* ===== Preview B: continuous paper + the invitation's gold frame running the whole page ===== */
+body, .intro { background: var(--paper) url("../paper.jpg") repeat; background-size: 512px; }
+.section-tint { background: transparent; }
+:root { --gutter: clamp(24px, 6.4vw, 60px); --inset: clamp(10px, 2.5vw, 28px); }
+.couple .name { font-size: clamp(22px, 6vw, 46px); }
+
+main { position: relative; }
+.hero::before { display: none; }                  /* replaced by one long frame */
+main::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: var(--inset); bottom: var(--inset); left: var(--inset); right: var(--inset);
+  border: 1px solid var(--gold-soft);
+}
+main::after {                                       /* fine second line, like letterpress stationery */
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: calc(var(--inset) + 5px); bottom: calc(var(--inset) + 5px); left: calc(var(--inset) + 5px); right: calc(var(--inset) + 5px);
+  border: 1px solid rgba(164, 124, 85, .2);
+}
+
+/* countdown folded into the invitation as a single quiet line */
+.hero-count { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px;
+  font-size: clamp(13px, 3.4vw, 15px); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.hero-count b { font-size: 1.45em; font-weight: 500; letter-spacing: .02em; color: var(--ink); margin-right: 3px; }
+.hero-count span + span::before { content: "·"; margin-right: 16px; color: var(--gold); }
+@media (max-width: 400px) { .hero-count span + span::before { margin-right: 10px; } .hero-count { gap: 4px 10px; } }

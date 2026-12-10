@@ -1,0 +1,3 @@
+/* ===== Preview A: one continuous textured paper background ===== */
+body, .intro { background: var(--paper) url("../paper.jpg") repeat; background-size: 512px; }
+.countdown, .section-tint { background: transparent; }
