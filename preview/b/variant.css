@@ -34,3 +34,4 @@ main::after {                                       /* fine second line, like le
 /* flowers sit on top of the gold frame (frame lines are layer 0, flowers layer 1) */
 main::before, main::after { z-index: 0; }
 .floral { z-index: 1; opacity: 1 !important; }
+.hero .fl-bl, .w-hero { display: none; }   /* nothing decorative under the countdown */
