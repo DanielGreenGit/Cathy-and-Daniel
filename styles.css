@@ -87,7 +87,7 @@ a { color: inherit; }
 .intro.opening .intro-hint, .intro.opening .intro-greeting { opacity: 0; transition: opacity .4s; }
 @keyframes pulse { 50% { opacity: .45; } }
 
-.intro { --w: min(86vw, 500px); --env-h: calc(var(--w) * .66); }
+.intro { --w: min(86vw, 480px, 60vh); --env-h: calc(var(--w) * .66); --env-shift: calc(var(--w) * .2); }
 .envelope {
   position: relative; width: var(--w); height: calc(var(--w) * .66);
   border: 0; padding: 0; background: none; cursor: pointer;
@@ -97,9 +97,9 @@ a { color: inherit; }
    on layers next to a 3D-animated element, which made the pocket cover the card. */
 .env-back, .env-pocket, .env-flap { position: absolute; left: 0; top: 0; width: 100%; display: block; }
 .env-back { height: 100%; z-index: 1; background: #ecc8c1; border-radius: 6px; box-shadow: 0 18px 34px rgba(110, 60, 50, .2); }
-.env-pocket { height: 100%; z-index: 3; overflow: visible; }
+.env-pocket { height: 100%; z-index: 4; overflow: visible; }
 .env-flap {
-  height: 58%; z-index: 4;
+  height: 58%; z-index: 5;
   transform-origin: 50% 0;
   transform: perspective(900px) rotateX(0deg);
   transition: transform .7s cubic-bezier(.6, 0, .3, 1), z-index 0s .35s;
@@ -114,7 +114,7 @@ a { color: inherit; }
 .env-card .script { font-size: clamp(26px, 7vw, 40px); }
 .env-card-date { font-size: 12px; letter-spacing: .3em; color: var(--ink-soft); margin-top: 4px; }
 .seal {
-  position: absolute; z-index: 5; left: 50%; top: 58%; width: 19%; aspect-ratio: 1;
+  position: absolute; z-index: 6; left: 50%; top: 58%; width: 19%; aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #c4767a, #9b4a50 55%, #7e3940);
@@ -130,45 +130,53 @@ a { color: inherit; }
 .intro.opening .env-flap { transform: perspective(900px) rotateX(180deg); z-index: 0; }
 .intro.opening .env-card { transform: translateY(-55%); }
 
-/* photos that fan out of the envelope after the card */
+/* ---------- photos in the envelope ----------
+   The photos sit inside the envelope from the start (in front of the card,
+   behind the pocket), so opening the flap reveals the top of the front one.
+   Each photo then lifts straight up until it is completely clear of the
+   envelope AND of any photo already laid down, and only at that moment moves
+   in front (z-index change while nothing overlaps = no clipping). It then
+   settles into the fan, landing on top of the photos before it. */
 .env-photo {
-  position: absolute; z-index: 2; left: 31%; top: 14%; width: 38%;
+  position: absolute; z-index: 3; left: 32%; top: 9%; width: 36%;
   padding: 4% 4% 13%; background: #fffdfb; border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(80, 40, 30, .12), 0 10px 24px rgba(80, 40, 30, .18);
-  opacity: 0; transform: translateY(0); pointer-events: none;
+  box-shadow: 0 1px 2px rgba(80, 40, 30, .12), 0 8px 20px rgba(80, 40, 30, .16);
+  pointer-events: none; will-change: transform; backface-visibility: hidden;
 }
 .env-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1px; }
-.intro.opening .env-photo { animation: 1.25s cubic-bezier(.45, 0, .2, 1) both; }
-.intro.opening .ep1 { animation-name: photo-left;   animation-delay: 1.35s; }
-.intro.opening .ep3 { animation-name: photo-right;  animation-delay: 1.6s; }
-.intro.opening .ep2 { animation-name: photo-centre; animation-delay: 1.85s; }
-/* each photo rises out of the pocket (behind it), then swings into the fan in front */
+/* resting inside the envelope as a slightly untidy stack */
+.ep2 { transform: translate(-4%, 3%) rotate(-3deg); }
+.ep3 { transform: translate(4%, 2%) rotate(2.5deg); }
+.ep1 { transform: translate(0, 0) rotate(-.5deg); }
+
+.intro.opening .env-photo { animation-duration: 1.5s; animation-fill-mode: both; }
+.intro.opening .ep1 { animation-name: photo-left;   animation-delay: .95s; }
+.intro.opening .ep3 { animation-name: photo-right;  animation-delay: 1.85s; }
+.intro.opening .ep2 { animation-name: photo-centre; animation-delay: 2.75s; }
+
 @keyframes photo-left {
-  0%   { opacity: 0; transform: translate(0, -4%) rotate(0); z-index: 2; }
-  12%  { opacity: 1; }
-  45%  { transform: translate(-30%, -72%) rotate(-4deg); z-index: 2; }
-  46%  { z-index: 6; }
-  100% { opacity: 1; transform: translate(-82%, -8%) rotate(-9deg); z-index: 6; }
+  0%   { transform: translate(0, 0) rotate(-.5deg); z-index: 3; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  46%  { transform: translate(0, -122%) rotate(-3deg); z-index: 3; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  46.5%{ z-index: 7; }
+  100% { transform: translate(-82%, -9%) rotate(-9deg); z-index: 7; }
 }
 @keyframes photo-right {
-  0%   { opacity: 0; transform: translate(0, -4%) rotate(0); z-index: 2; }
-  12%  { opacity: 1; }
-  45%  { transform: translate(30%, -72%) rotate(4deg); z-index: 2; }
-  46%  { z-index: 6; }
-  100% { opacity: 1; transform: translate(82%, -5%) rotate(8deg); z-index: 6; }
+  0%   { transform: translate(4%, 2%) rotate(2.5deg); z-index: 3; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  46%  { transform: translate(2%, -122%) rotate(3deg); z-index: 3; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  46.5%{ z-index: 8; }
+  100% { transform: translate(82%, -6%) rotate(8deg); z-index: 8; }
 }
 @keyframes photo-centre {
-  0%   { opacity: 0; transform: translate(0, -4%) rotate(0); z-index: 2; }
-  12%  { opacity: 1; }
-  45%  { transform: translate(0, -80%) rotate(-1deg); z-index: 2; }
-  46%  { z-index: 7; }
-  100% { opacity: 1; transform: translate(0, -14%) rotate(2deg); z-index: 7; }
+  0%   { transform: translate(-4%, 3%) rotate(-3deg); z-index: 3; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  46%  { transform: translate(-1%, -126%) rotate(-1deg); z-index: 3; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  46.5%{ z-index: 9; }
+  100% { transform: translate(0, -14%) rotate(2deg); z-index: 9; }
 }
-/* the card rises above the photos, so let the whole envelope settle a little lower */
-.envelope { transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
-.intro.opening .envelope { transform: translateY(12%); }
-.intro-hint { transition: opacity .4s, transform .9s cubic-bezier(.45, 0, .2, 1); }
-.intro.opening .intro-hint { animation: none; opacity: 0; transform: translateY(calc(var(--env-h) * .12)); }
+/* room above for the photos to lift out: the envelope settles lower once opened */
+.envelope { transition: transform 1s cubic-bezier(.45, 0, .2, 1); }
+.intro.opening .envelope { transform: translateY(var(--env-shift)); }
+.intro-hint { transition: opacity .4s, transform 1s cubic-bezier(.45, 0, .2, 1); }
+.intro.opening .intro-hint { animation: none; opacity: 0; transform: translateY(var(--env-shift)); }
 .intro.opening.ready .intro-hint { opacity: 1; animation: pulse 2.2s ease-in-out infinite; }
 .intro.ready { cursor: pointer; }
 

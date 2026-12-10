@@ -54,8 +54,8 @@ function openEnvelope() {
   intro.classList.add("opening");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setTimeout(finishIntro, 50);
   // card slides out, then the three photos fan out (see .env-photo in styles.css)
-  setTimeout(() => { $("intro-hint").textContent = "Tap to continue"; intro.classList.add("ready"); }, 3300);
-  setTimeout(finishIntro, 8000);
+  setTimeout(() => { $("intro-hint").textContent = "Tap to continue"; intro.classList.add("ready"); }, 4400);
+  setTimeout(finishIntro, 9500);
 }
 $("envelope").addEventListener("click", openEnvelope);
 intro.addEventListener("click", (e) => { if (intro.classList.contains("ready")) finishIntro(); });
