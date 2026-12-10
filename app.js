@@ -41,17 +41,24 @@ const $ = (id) => document.getElementById(id);
 if (invite && invite.name) $("greeting").textContent = "Dear " + invite.name;
 
 const intro = $("intro");
+let introDone = false;
+function finishIntro() {
+  if (introDone) return;
+  introDone = true;
+  intro.classList.add("gone");
+  document.body.classList.remove("locked");
+  revealHero();
+}
 function openEnvelope() {
   if (intro.classList.contains("opening")) return;
   intro.classList.add("opening");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(() => {
-    intro.classList.add("gone");
-    document.body.classList.remove("locked");
-    revealHero();
-  }, reduce ? 50 : 1900);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setTimeout(finishIntro, 50);
+  // card slides out, then the three photos fan out (see .env-photo in styles.css)
+  setTimeout(() => { $("intro-hint").textContent = "Tap to continue"; intro.classList.add("ready"); }, 3300);
+  setTimeout(finishIntro, 8000);
 }
 $("envelope").addEventListener("click", openEnvelope);
+intro.addEventListener("click", (e) => { if (intro.classList.contains("ready")) finishIntro(); });
 
 /* ---------- scroll reveal ---------- */
 const io = new IntersectionObserver((entries) => {

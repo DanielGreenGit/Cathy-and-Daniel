@@ -87,8 +87,8 @@ a { color: inherit; }
 .intro.opening .intro-hint, .intro.opening .intro-greeting { opacity: 0; transition: opacity .4s; }
 @keyframes pulse { 50% { opacity: .45; } }
 
+.intro { --w: min(86vw, 500px); --env-h: calc(var(--w) * .66); }
 .envelope {
-  --w: min(86vw, 440px);
   position: relative; width: var(--w); height: calc(var(--w) * .66);
   border: 0; padding: 0; background: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -129,6 +129,48 @@ a { color: inherit; }
 .intro.opening .seal { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
 .intro.opening .env-flap { transform: perspective(900px) rotateX(180deg); z-index: 0; }
 .intro.opening .env-card { transform: translateY(-55%); }
+
+/* photos that fan out of the envelope after the card */
+.env-photo {
+  position: absolute; z-index: 2; left: 31%; top: 14%; width: 38%;
+  padding: 4% 4% 13%; background: #fffdfb; border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(80, 40, 30, .12), 0 10px 24px rgba(80, 40, 30, .18);
+  opacity: 0; transform: translateY(0); pointer-events: none;
+}
+.env-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1px; }
+.intro.opening .env-photo { animation: 1.25s cubic-bezier(.45, 0, .2, 1) both; }
+.intro.opening .ep1 { animation-name: photo-left;   animation-delay: 1.35s; }
+.intro.opening .ep3 { animation-name: photo-right;  animation-delay: 1.6s; }
+.intro.opening .ep2 { animation-name: photo-centre; animation-delay: 1.85s; }
+/* each photo rises out of the pocket (behind it), then swings into the fan in front */
+@keyframes photo-left {
+  0%   { opacity: 0; transform: translate(0, -4%) rotate(0); z-index: 2; }
+  12%  { opacity: 1; }
+  45%  { transform: translate(-30%, -72%) rotate(-4deg); z-index: 2; }
+  46%  { z-index: 6; }
+  100% { opacity: 1; transform: translate(-82%, -8%) rotate(-9deg); z-index: 6; }
+}
+@keyframes photo-right {
+  0%   { opacity: 0; transform: translate(0, -4%) rotate(0); z-index: 2; }
+  12%  { opacity: 1; }
+  45%  { transform: translate(30%, -72%) rotate(4deg); z-index: 2; }
+  46%  { z-index: 6; }
+  100% { opacity: 1; transform: translate(82%, -5%) rotate(8deg); z-index: 6; }
+}
+@keyframes photo-centre {
+  0%   { opacity: 0; transform: translate(0, -4%) rotate(0); z-index: 2; }
+  12%  { opacity: 1; }
+  45%  { transform: translate(0, -80%) rotate(-1deg); z-index: 2; }
+  46%  { z-index: 7; }
+  100% { opacity: 1; transform: translate(0, -14%) rotate(2deg); z-index: 7; }
+}
+/* the card rises above the photos, so let the whole envelope settle a little lower */
+.envelope { transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
+.intro.opening .envelope { transform: translateY(12%); }
+.intro-hint { transition: opacity .4s, transform .9s cubic-bezier(.45, 0, .2, 1); }
+.intro.opening .intro-hint { animation: none; opacity: 0; transform: translateY(calc(var(--env-h) * .12)); }
+.intro.opening.ready .intro-hint { opacity: 1; animation: pulse 2.2s ease-in-out infinite; }
+.intro.ready { cursor: pointer; }
 
 /* ---------- nav ---------- */
 .nav {
