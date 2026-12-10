@@ -21,8 +21,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=16">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body class="locked">
 
@@ -68,45 +68,34 @@
 
   <!-- ============ HERO / INVITATION ============ -->
   <header class="hero">
-    <img class="floral fl-tl" src="assets/floral-corner.png" alt="">
-    <img class="floral fl-br" src="assets/floral-corner.png" alt="">
-    <img class="floral fl-bl" src="assets/floral-low.png" alt="">
+    <img class="floral fl-tl" src="assets/floral-corner.png?v=2" alt="">
 
     <div class="hero-inner">
-      <p class="caps small reveal">With the grace of God<br>and the blessing of our parents</p>
+      <p class="lede reveal">With the grace of God<br>and the blessing of our parents</p>
       <p class="parents reveal">Emmanuel and Juana Arcangel<br>Rodney and Debbie Green</p>
 
       <div class="divider reveal"><span></span></div>
 
-      <p class="caps small reveal">Together with our families</p>
+      <p class="lede reveal">Together with our families</p>
       <h1 class="couple reveal">
         <span class="name">Cathy Lei Arcangel</span>
         <span class="and"><span class="script">and</span></span>
         <span class="name">Daniel Geoff Green</span>
       </h1>
-      <p class="caps small reveal">Joyfully invite you to celebrate <span class="nw">our wedding</span></p>
+      <p class="lede reveal">joyfully invite you to celebrate <span class="nw">our wedding</span></p>
 
       <div class="divider reveal"><span></span></div>
 
-      <p class="date reveal">Wednesday, 4 August 2027<br>4:00 pm</p>
+      <p class="date reveal">Wednesday, 4 August 2027</p>
+      <p class="time reveal">Ceremony at 4:00 pm</p>
       <p class="script venue-script reveal">Surf Suites</p>
-      <p class="caps small reveal">URBNSURF Sydney<br>Sydney Olympic Park</p>
+      <p class="venue-line reveal">URBNSURF Sydney · Sydney Olympic Park</p>
 
       <a href="#rsvp" class="btn reveal">RSVP</a>
+      <p class="hero-count reveal" aria-label="Time until the wedding"><span><b id="cd-days">--</b> days</span><span><b id="cd-hours">--</b> hrs</span><span><b id="cd-mins">--</b> mins</span><span><b id="cd-secs">--</b> secs</span></p>
     </div>
 
   </header>
-
-  <!-- ============ COUNTDOWN ============ -->
-  <section class="countdown" id="countdown">
-    <p class="script section-script reveal">Counting down</p>
-    <div class="timer reveal" id="timer" aria-live="off">
-      <div><b id="cd-days">--</b><span>Days</span></div>
-      <div><b id="cd-hours">--</b><span>Hours</span></div>
-      <div><b id="cd-mins">--</b><span>Minutes</span></div>
-      <div><b id="cd-secs">--</b><span>Seconds</span></div>
-    </div>
-  </section>
 
   <!-- ============ DETAILS ============ -->
   <section class="section" id="details">
@@ -117,7 +106,7 @@
       <article class="card reveal">
         <p class="eyebrow">When</p>
         <p class="card-big">Wednesday<br>4 August 2027</p>
-        <p class="card-text">Ceremony begins at 4:00 pm</p>
+        <p class="card-text">Ceremony at 4:00 pm</p>
         <div class="card-actions">
           <a class="btn btn-ghost" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
           <a class="btn btn-ghost" href="assets/wedding.ics">Apple / Outlook</a>
@@ -127,7 +116,7 @@
       <article class="card reveal">
         <p class="eyebrow">Where</p>
         <p class="card-big">Surf Suites</p>
-        <p class="card-text">URBNSURF Sydney<br>Sydney Olympic Park, NSW</p>
+        <p class="card-text">URBNSURF Sydney<br>Sydney Olympic Park NSW</p>
         <div class="card-actions">
           <a class="btn btn-ghost" target="_blank" rel="noopener"
              href="https://www.google.com/maps/search/?api=1&query=URBNSURF+Sydney+Sydney+Olympic+Park">Get directions</a>
@@ -139,11 +128,12 @@
       <iframe title="Map to URBNSURF Sydney" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=URBNSURF%20Sydney%2C%20Sydney%20Olympic%20Park&z=15&output=embed"></iframe>
     </div>
+    <span class="wash w-details" aria-hidden="true"></span>
   </section>
 
   <!-- ============ ENTOURAGE ============ -->
   <section class="section section-tint" id="entourage">
-    <img class="floral fl-sec-tl" src="assets/floral-corner.png" alt="">
+    <img class="floral fl-sec-tl" src="assets/floral-corner.png?v=2" alt="">
     <h2 class="script section-title reveal">Wedding Entourage</h2>
     <div class="divider reveal"><span></span></div>
 
@@ -202,14 +192,14 @@
         <p class="card-text">Please join us dressed in your best formal attire.</p>
       </figcaption>
     </figure>
+    <span class="wash w-attire" aria-hidden="true"></span>
   </section>
 
   <!-- ============ RSVP ============ -->
   <section class="section section-tint" id="rsvp">
-    <img class="floral fl-sec-br" src="assets/floral-low.png" alt="">
     <h2 class="script section-title reveal">Kindly Reply</h2>
     <div class="divider reveal"><span></span></div>
-    <p class="caps small reveal" id="rsvp-deadline">Please respond by 30 June 2027</p>
+    <p class="lede reveal" id="rsvp-deadline">Please respond by 30 June 2027</p>
 
     <form class="rsvp reveal" id="rsvp-form" novalidate>
       <p class="rsvp-hello" id="rsvp-hello" hidden></p>
@@ -238,7 +228,7 @@
           <small class="hint" id="seats-hint"></small>
         </label>
         <label class="field" id="names-field" hidden>
-          <span>Names of your guests</span>
+          <span>Names of everyone in your party</span>
           <input type="text" name="guestNames" placeholder="e.g. Maria Santos, Jose Santos">
         </label>
         <label class="field">
@@ -248,12 +238,12 @@
       </div>
 
       <label class="field">
-        <span>Email <small>(optional, for any updates)</small></span>
+        <span>Email <small>(optional, so we can send updates)</small></span>
         <input type="email" name="email" autocomplete="email">
       </label>
 
       <label class="field">
-        <span>A note for the couple <small>(optional)</small></span>
+        <span>A note for Cathy &amp; Daniel <small>(optional)</small></span>
         <textarea name="message" rows="3"></textarea>
       </label>
 
@@ -273,11 +263,12 @@
   </section>
 
   <footer class="footer">
+    <img class="floral fl-foot-br" src="assets/floral-corner.png?v=2" alt="">
     <p class="script footer-names">Cathy &amp; Daniel</p>
-    <p class="caps small">04 · 08 · 2027</p>
+    <p class="footer-date">4 August 2027 · Sydney</p>
   </footer>
 </main>
 
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

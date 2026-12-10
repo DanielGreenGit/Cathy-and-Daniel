@@ -1,6 +1,0 @@
-/* ===== Preview C: keep the two tones, but blend them softly instead of hard edges ===== */
-.countdown, .section-tint {
-  background: linear-gradient(to bottom,
-    rgba(243, 226, 217, 0) 0, #f3e2d9 clamp(90px, 14vw, 180px),
-    #f3e2d9 calc(100% - clamp(90px, 14vw, 180px)), rgba(243, 226, 217, 0) 100%);
-}

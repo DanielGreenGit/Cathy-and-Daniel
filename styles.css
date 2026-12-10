@@ -339,3 +339,147 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* =====================================================================
+   DESIGN V2 (chosen from Preview D): continuous paper, long gold frame,
+   flowers that bridge sections, readability-focused typography.
+   ===================================================================== */
+
+
+
+/* sections no longer crop their decoration: flowers and washes can cross boundaries */
+.hero, .section, .countdown, .footer { overflow: visible; }
+.footer { position: relative; }
+
+/* even rhythm: every section gets the same space, title size and divider */
+.countdown { padding: clamp(72px, 12vw, 120px) var(--gutter); }
+.countdown .section-script { font-size: clamp(50px, 12vw, 76px); margin-bottom: 0; }
+.countdown .divider { margin-top: 16px; margin-bottom: 40px; }
+.timer div { background: rgba(255, 253, 251, .55); }
+.card { background: rgba(255, 253, 251, .45); }
+.rsvp { background: rgba(255, 253, 251, .72); }
+
+/* flowers that bridge sections instead of being cut off */
+.fl-br  { bottom: calc(-1 * clamp(60px, 9vw, 130px)); }   /* invitation flowers spill into the next section */
+.fl-sec-tl { top: calc(-1 * clamp(70px, 10vw, 150px)); }   /* entourage flowers reach up into Details */
+.fl-sec-br { bottom: calc(-1 * clamp(80px, 11vw, 160px)); } /* RSVP flowers spill into the footer */
+
+/* soft watercolour washes, alternating sides, each straddling a boundary */
+.wash {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: clamp(260px, 42vw, 560px); aspect-ratio: 1.25; border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 40% 45%, rgba(236, 178, 170, .42), rgba(236, 178, 170, 0) 70%),
+    radial-gradient(closest-side at 65% 60%, rgba(244, 200, 190, .44), rgba(244, 200, 190, 0) 75%);
+  filter: blur(6px);
+}
+.w-hero    { left: -14%; bottom: -18%; }
+.w-details { right: -16%; bottom: calc(-1 * clamp(110px, 16vw, 230px)); }
+.w-attire  { left: -18%; bottom: calc(-1 * clamp(110px, 16vw, 230px)); transform: rotate(-12deg); }
+
+/* ===== Copied from Preview B (layout, frame, flowers) ===== */
+/* ===== Preview B: continuous paper + the invitation's gold frame running the whole page ===== */
+body, .intro { background: var(--paper) url("assets/paper.jpg") repeat; background-size: 512px; }
+.section-tint { background: transparent; }
+:root { --gutter: clamp(24px, 6.4vw, 60px); --inset: clamp(10px, 2.5vw, 28px); }
+.couple .name { font-size: clamp(22px, 6vw, 46px); }
+
+main { position: relative; }
+.hero::before { display: none; }                  /* replaced by one long frame */
+main::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: var(--inset); bottom: var(--inset); left: var(--inset); right: var(--inset);
+  border: 1px solid var(--gold-soft);
+}
+main::after {                                       /* fine second line, like letterpress stationery */
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: calc(var(--inset) + 5px); bottom: calc(var(--inset) + 5px); left: calc(var(--inset) + 5px); right: calc(var(--inset) + 5px);
+  border: 1px solid rgba(164, 124, 85, .2);
+}
+
+/* countdown folded into the invitation as a single quiet line */
+.hero-count { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px;
+  font-size: clamp(13px, 3.4vw, 15px); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.hero-count b { font-size: 1.45em; font-weight: 500; letter-spacing: .02em; color: var(--ink); margin-right: 3px; }
+.hero-count span + span::before { content: "·"; margin-right: 16px; color: var(--gold); }
+@media (max-width: 400px) { .hero-count span + span::before { margin-right: 10px; } .hero-count { gap: 4px 10px; } }
+
+/* flower placement: the bottom-right spray lives only in the very bottom-right corner of the page,
+   mirroring the top-left corner (like the printed card) */
+.hero .fl-br { display: none; }
+.fl-sec-br { display: none; }
+.fl-foot-br { top: auto; bottom: 0; right: 0; width: clamp(180px, 32vw, 420px); transform: rotate(180deg); }
+.footer { padding-bottom: clamp(120px, 26vw, 160px); }
+
+/* flowers sit on top of the gold frame (frame lines are layer 0, flowers layer 1) */
+main::before, main::after { z-index: 0; }
+.floral { z-index: 1; opacity: 1 !important; }
+.hero .fl-bl, .w-hero { display: none; }   /* nothing decorative under the countdown */
+
+
+/* ===== Preview D: Preview B's layout with typography tuned for readability =====
+   Script (Great Vibes) only for headings and accents.
+   Cormorant Garamond for the couple's names, the date and large display lines.
+   EB Garamond for everything people read: sturdier at small sizes than Cormorant. */
+:root {
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --script: "Great Vibes", "Pinyon Script", cursive;
+  --ink: #3f2822;            /* a touch darker for contrast */
+  --ink-soft: #5b4038;
+  --rose: #9c4a50;           /* labels: darker rose, passes contrast at small sizes */
+  --gold-btn: #8d6640;       /* button gold dark enough for white text */
+}
+body { font-size: 19px; line-height: 1.6; color: var(--ink); }
+
+/* ---------- script: fuller, more legible ---------- */
+.script { line-height: 1.15; }
+.section-title { font-size: clamp(48px, 11vw, 70px); }
+.couple .and .script { font-size: clamp(42px, 10vw, 58px); }
+.venue-script { font-size: clamp(44px, 10vw, 60px); }
+.footer-names { font-size: clamp(44px, 10vw, 60px); }
+.intro-greeting { font-family: var(--script); }
+.env-card .script { font-family: var(--script); }
+
+/* ---------- invitation ---------- */
+.lede { font-style: italic; font-size: clamp(18px, 4.4vw, 21px); line-height: 1.5; color: var(--ink-soft); text-wrap: balance; }
+.parents { font-family: var(--serif); font-size: clamp(20px, 5vw, 25px); font-weight: 500; margin-top: 10px; }
+.couple { margin: 12px 0 14px; }
+.couple .name { font-family: var(--display); font-weight: 600; letter-spacing: .1em; padding-left: .1em; }
+.date { font-family: var(--display); font-weight: 600; letter-spacing: .06em; padding-left: .06em; text-transform: none;
+  font-size: clamp(24px, 6vw, 32px); line-height: 1.3; }
+.time { font-size: clamp(18px, 4.4vw, 21px); color: var(--ink-soft); margin-top: 2px; }
+.venue-line { font-size: clamp(16px, 4vw, 18px); color: var(--ink-soft); letter-spacing: .02em; }
+.hero-count { font-size: clamp(14px, 3.6vw, 16px); letter-spacing: .08em; }
+.hero-count b { font-family: var(--display); font-weight: 600; }
+
+/* ---------- labels: shorter tracking, larger, darker ---------- */
+.caps { letter-spacing: .14em; padding-left: .14em; }
+.eyebrow { font-size: 14px; letter-spacing: .2em; padding-left: .2em; color: var(--rose); }
+.heading { font-size: clamp(16px, 4.2vw, 18px); letter-spacing: .16em; padding-left: .16em; color: var(--rose); }
+.sub { font-size: clamp(13.5px, 3.6vw, 15px); letter-spacing: .14em; padding-left: .14em; color: var(--rose); }
+.split .sub { letter-spacing: .1em; padding-left: .1em; }
+.timer span { letter-spacing: .14em; padding-left: .14em; }
+
+/* ---------- body copy ---------- */
+.desc { font-size: clamp(17px, 4.2vw, 19px); color: var(--ink-soft); }
+.names { font-size: clamp(21px, 5.2vw, 24px); font-weight: 500; }
+.names.sm { font-size: clamp(20px, 4.9vw, 22px); }
+.card-big { font-family: var(--display); font-weight: 600; }
+.card-text { font-size: 19px; color: var(--ink-soft); }
+.footer-date { font-size: 17px; letter-spacing: .06em; color: var(--ink-soft); position: relative; z-index: 1; }
+
+/* ---------- buttons ---------- */
+.btn { background: var(--gold-btn); border-color: var(--gold-btn); font-size: 15px; letter-spacing: .2em; text-indent: .2em; }
+.btn-ghost { background: transparent; color: var(--gold-btn); font-size: 13.5px; letter-spacing: .14em; text-indent: .14em; }
+.btn-ghost:hover { color: #fff; background: var(--gold-btn); }
+
+/* ---------- RSVP form: sentence-case labels ---------- */
+.field > span, .choice legend { text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 500; color: var(--ink); }
+.field small { color: var(--ink-soft); font-size: 15px; }
+input[type=text], input[type=email], select, textarea { font-size: 18px; }
+.choice-card b { font-size: 19px; font-weight: 500; }
+.choice-card small { font-size: 16px; }
+.rsvp-hello { font-size: 21px; }
+.nav-links a { letter-spacing: .14em; font-size: 13.5px; }
