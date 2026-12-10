@@ -30,3 +30,7 @@ main::after {                                       /* fine second line, like le
 .fl-sec-br { display: none; }
 .fl-foot-br { top: auto; bottom: 0; right: 0; width: clamp(180px, 32vw, 420px); transform: rotate(180deg); }
 .footer { padding-bottom: clamp(120px, 26vw, 160px); }
+
+/* flowers sit on top of the gold frame (frame lines are layer 0, flowers layer 1) */
+main::before, main::after { z-index: 0; }
+.floral { z-index: 1; }
