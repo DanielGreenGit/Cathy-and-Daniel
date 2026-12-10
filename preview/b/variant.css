@@ -23,3 +23,10 @@ main::after {                                       /* fine second line, like le
 .hero-count b { font-size: 1.45em; font-weight: 500; letter-spacing: .02em; color: var(--ink); margin-right: 3px; }
 .hero-count span + span::before { content: "·"; margin-right: 16px; color: var(--gold); }
 @media (max-width: 400px) { .hero-count span + span::before { margin-right: 10px; } .hero-count { gap: 4px 10px; } }
+
+/* flower placement: the bottom-right spray lives only in the very bottom-right corner of the page,
+   mirroring the top-left corner (like the printed card) */
+.hero .fl-br { display: none; }
+.fl-sec-br { display: none; }
+.fl-foot-br { top: auto; bottom: 0; right: 0; width: clamp(180px, 32vw, 420px); transform: rotate(180deg); }
+.footer { padding-bottom: clamp(120px, 26vw, 160px); }
