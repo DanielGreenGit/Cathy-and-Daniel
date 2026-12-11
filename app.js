@@ -10,7 +10,7 @@ const CONFIG = {
   DEFAULT_SEATS: 2,                 // party size allowed when the link has no personal invite
   WEDDING_START: "2027-08-04T15:30:00+10:00",   // guest arrival; ceremony at 4:00 pm
   WEDDING_END:   "2027-08-04T22:00:00+10:00",   // used only for calendar entries
-  EVENT_TITLE: "Cathy & Daniel's Wedding",
+  EVENT_TITLE: "Cathy & Daniel’s Wedding",
   EVENT_PLACE: "Surf Suites, URBNSURF Sydney, Sydney Olympic Park NSW",
 };
 
@@ -107,7 +107,7 @@ $("rsvp-deadline").textContent = "Please respond by " + CONFIG.RSVP_DEADLINE;
 
 if (invite) {
   if (invite.name) {
-    $("rsvp-hello").textContent = "We've reserved " + (seats === 1 ? "a seat" : seats + " seats") + " for " + invite.name + ".";
+    $("rsvp-hello").textContent = "We’ve reserved " + (seats === 1 ? "a seat" : seats + " seats") + " for " + invite.name + ".";
     $("rsvp-hello").hidden = false;
     $("f-name").value = invite.name;
   }
@@ -118,7 +118,7 @@ const guestSel = $("f-guests");
 for (let i = 1; i <= seats; i++) guestSel.add(new Option(i === 1 ? "Just me" : i + " guests", i));
 guestSel.value = seats;
 $("seats-hint").textContent = seats > 1 ? "We have reserved up to " + seats + " seats for you." : "";
-$("seats-hint").hidden = seats <= 1;
+$("seats-hint").hidden = seats <= 1 || !!(invite && invite.name);   // the welcome line above already says it
 if (seats === 1) guestSel.closest(".field").hidden = true;
 
 function syncNames() { $("names-field").hidden = parseInt(guestSel.value, 10) < 2; }
@@ -152,10 +152,10 @@ form.addEventListener("submit", async (e) => {
       await new Promise((r) => setTimeout(r, 600));
     }
     const who = String(data.get("name")).trim();
-    $("thanks-title").textContent = yes ? "Thank you" : "We'll miss you";
+    $("thanks-title").textContent = yes ? "Thank you" : "We’ll miss you";
     $("thanks-text").textContent = yes
-      ? who + ", your RSVP is in. We can't wait to celebrate with you on 4 August 2027."
-      : who + ", thank you for letting us know. You'll be in our hearts on the day.";
+      ? who + ", your RSVP is in. We can’t wait to celebrate with you on 4 August 2027."
+      : who + ", thank you for letting us know. You’ll be in our hearts on the day.";
     form.hidden = true; $("thanks").hidden = false;
     $("thanks").scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {

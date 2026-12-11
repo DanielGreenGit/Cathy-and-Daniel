@@ -8,14 +8,14 @@ UID:cathy-daniel-wedding-20270804@danielgreengit.github.io
 DTSTAMP:20261119T000000Z
 DTSTART:20270804T053000Z
 DTEND:20270804T120000Z
-SUMMARY:Cathy & Daniel's Wedding
+SUMMARY:Cathy & Daniel’s Wedding
 LOCATION:Surf Suites\, URBNSURF Sydney\, Sydney Olympic Park NSW
 DESCRIPTION:Guests arrive 3:30 pm\, ceremony begins 4:00 pm. Attire: Formal.\nhttps://danielgreengit.github.io/Cathy-and-Daniel/
 URL:https://danielgreengit.github.io/Cathy-and-Daniel/
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Cathy & Daniel's wedding is tomorrow
+DESCRIPTION:Cathy & Daniel’s wedding is tomorrow
 END:VALARM
 END:VEVENT
 END:VCALENDAR
