@@ -525,3 +525,35 @@ input[type=text], input[type=email], select, textarea { font-size: 18px; }
   .nav-links { gap: 8px; }
   .nav-links a { font-size: 11px; letter-spacing: .04em; }
 }
+
+
+/* ---------- FAQ: grouped, tap-to-open questions ---------- */
+.faq { max-width: 680px; margin: 0 auto; text-align: left; display: grid; gap: 34px; }
+.faq-intro { margin: -18px 0 30px; font-size: 17px; }
+.faq-group .heading { text-align: center; margin-bottom: 10px; }
+.faq-item { border-bottom: 1px solid var(--gold-soft); }
+.faq-group .faq-item:first-of-type { border-top: 1px solid var(--gold-soft); }
+.faq-item summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 16px 44px 16px 4px; font-size: clamp(18px, 4.6vw, 20px); font-weight: 500; color: var(--ink); line-height: 1.35;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {          /* plus that turns into a minus */
+  content: ""; position: absolute; right: 8px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) center / 14px 1.5px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) center / 1.5px 14px no-repeat;
+  transition: transform .3s ease;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:hover { color: var(--rose); }
+.faq-item summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; border-radius: 4px; }
+.faq-a { padding: 0 4px 18px; color: var(--ink-soft); font-size: 18px; line-height: 1.6; }
+.faq-item[open] .faq-a { animation: faq-open .35s ease; }
+@keyframes faq-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.faq-a p + p { margin-top: 10px; }
+.faq-a strong { color: var(--ink); font-weight: 600; }
+.faq-a a { color: var(--gold-btn); font-weight: 500; text-underline-offset: 3px; }
+.faq-a a:hover { color: var(--rose); }
+@media (max-width: 520px) { .nav-wide { display: none; } }
