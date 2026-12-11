@@ -267,7 +267,7 @@ a { color: inherit; }
 .rites { display: grid; gap: 22px; margin-top: 26px; }
 
 /* ---------- attire ---------- */
-.attire-art { max-width: 500px; margin: 0 auto; }
+.attire-art { max-width: 380px; margin: 0 auto; }
 .attire-art img { width: 100%; height: auto; margin: 0 auto; }
 .attire-art figcaption { margin-top: 18px; }
 .attire-art .card-text { text-wrap: balance; }
@@ -325,7 +325,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   .nav-mono { display: none; }
   .nav { justify-content: center; }
   .choice { grid-template-columns: 1fr; }
-  .attire-art { max-width: 380px; }
+  .attire-art { max-width: 290px; }
   .fl-sec-br { width: 120px; opacity: .75; }
   .caps.small { letter-spacing: .18em; padding-left: .18em; }
 }
