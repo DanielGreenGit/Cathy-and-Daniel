@@ -8,7 +8,7 @@ const CONFIG = {
 
   RSVP_DEADLINE: "30 June 2027",
   DEFAULT_SEATS: 2,                 // party size allowed when the link has no personal invite
-  WEDDING_START: "2027-08-04T16:00:00+10:00",
+  WEDDING_START: "2027-08-04T15:30:00+10:00",   // guest arrival; ceremony at 4:00 pm
   WEDDING_END:   "2027-08-04T22:00:00+10:00",   // used only for calendar entries
   EVENT_TITLE: "Cathy & Daniel's Wedding",
   EVENT_PLACE: "Surf Suites, URBNSURF Sydney, Sydney Olympic Park NSW",
@@ -99,7 +99,7 @@ $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   "&text=" + encodeURIComponent(CONFIG.EVENT_TITLE) +
   "&dates=" + start + "/" + end +
   "&location=" + encodeURIComponent(CONFIG.EVENT_PLACE) +
-  "&details=" + encodeURIComponent("Ceremony begins at 4:00 pm. " + location.origin + location.pathname);
+  "&details=" + encodeURIComponent("Guests arrive 3:30 pm, ceremony begins 4:00 pm. " + location.origin + location.pathname);
 
 /* ---------- RSVP ---------- */
 const form = $("rsvp-form");
