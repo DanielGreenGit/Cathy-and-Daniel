@@ -557,3 +557,5 @@ input[type=text], input[type=email], select, textarea { font-size: 18px; }
 .faq-a a { color: var(--gold-btn); font-weight: 500; text-underline-offset: 3px; }
 .faq-a a:hover { color: var(--rose); }
 @media (max-width: 520px) { .nav-wide { display: none; } }
+.timeline time small { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: .82em; color: var(--ink-soft); letter-spacing: 0; margin-top: -2px; }
+.timeline li > span { min-width: 0; }
