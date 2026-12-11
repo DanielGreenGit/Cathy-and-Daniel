@@ -1,0 +1,13 @@
+/* preview label */
+.pv-banner { position: fixed; z-index: 40; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px;
+  white-space: nowrap; background: rgba(63, 40, 34, .86); color: #f9eee6; font: 500 13px/1 var(--serif); letter-spacing: .04em; }
+.pv-banner a { color: #f3d3c9; }
+
+/* three cards: When / Where / Dress code */
+.detail-grid { max-width: 1000px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.card-dress .dress-art { width: auto; height: 150px; margin: 2px auto 10px; }
+.card-dress .card-text { text-wrap: balance; }
+@media (min-width: 821px) and (max-width: 1060px) { .detail-grid { grid-template-columns: repeat(3, 1fr); } .card { padding: 30px 18px 26px; } }
+@media (max-width: 520px) { .card-dress .dress-art { height: 130px; } }
+.map { max-width: 1000px; }
+.card-dress .card-big { text-wrap: balance; }
